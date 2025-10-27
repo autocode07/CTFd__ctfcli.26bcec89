@@ -27,8 +27,6 @@ class Image:
         docker_build = subprocess.call(
             ["docker", "build", "--load", "-t", self.name, "."], cwd=self.build_path.absolute()
         )
-        if docker_build != 0:
-            return
 
         self.built = True
         return self.name
